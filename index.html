@@ -22,7 +22,21 @@ a:hover { opacity: 0.7; }
 a:focus-visible, button:focus-visible { outline: 3px solid #1f4bff; outline-offset: 3px; }
 h1, h2, p { word-break: auto-phrase; }
 h1, h2 { text-wrap: balance; }
+[hidden] { display: none !important; }
+#picker { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+#picker button { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 2px 8px; padding: 18px 20px; border: 2px solid transparent; border-radius: 20px; background: #f3f4f6; color: #0b0b0f; font: inherit; text-align: left; cursor: pointer; transition: background 0.15s; }
+#picker button:hover { background: #e6e8ee; }
+#picker button[aria-pressed="true"] { background: #eef2ff; border-color: #1f4bff; }
+.pick-label { font-size: 18px; font-weight: 900; white-space: nowrap; }
+.pick-count { font-size: 14px; font-weight: 700; color: #1f4bff; white-space: nowrap; }
+.pick-names { grid-column: 1 / -1; font-size: 13px; line-height: 1.6; color: #4a4e59; }
+@media (max-width: 900px) { #picker { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) {
+  #picker { gap: 10px; }
+  #picker button { padding: 14px; }
+  .pick-label { font-size: 15px; }
+  .pick-count { font-size: 13px; }
+  .pick-names { display: none; }
   article { padding-left: 24px !important; padding-right: 24px !important; }
   article h2 { font-size: 27px !important; }
   section > h2 { font-size: 30px !important; }
@@ -58,7 +72,14 @@ h1, h2 { text-wrap: balance; }
 <h2 style="margin: 0; font-size: clamp(30px, 4.4vw, 52px); font-weight: 900; line-height: 1.3">制作実績</h2>
 </div>
 
-<div style="display: flex; flex-wrap: wrap; gap: 24px">
+<div id="picker" role="group" aria-label="制作実績の種類を選ぶ">
+<button type="button" data-filter="all" aria-pressed="true"><span class="pick-label">すべて</span><span class="pick-count">8件</span><span class="pick-names">まとめて見る</span></button>
+<button type="button" data-filter="apps" aria-pressed="false"><span class="pick-label">iOSアプリ</span><span class="pick-count">5件</span><span class="pick-names">カケチョ、ハングルの卵 ほか</span></button>
+<button type="button" data-filter="systems" aria-pressed="false"><span class="pick-label">業務システム</span><span class="pick-count">2件</span><span class="pick-names">SES営業管理ツール、仕訳の神様</span></button>
+<button type="button" data-filter="web" aria-pressed="false"><span class="pick-label">Webサイト</span><span class="pick-count">1件</span><span class="pick-names">株式会社Lab.for</span></button>
+</div>
+
+<div data-cat="apps" style="display: flex; flex-wrap: wrap; gap: 24px">
 <article style="flex: 1 1 420px; min-width: 0; background: #eef2ff; border-radius: 36px; padding: 48px 48px 0; display: flex; flex-direction: column; gap: 14px; overflow: hidden">
 <div style="font-size: 13px; font-weight: 700; color: #1f4bff; letter-spacing: 0.08em">iOSアプリ ・ 教育</div>
 <div style="display: flex; align-items: center; gap: 16px">
@@ -91,7 +112,7 @@ h1, h2 { text-wrap: balance; }
 </article>
 </div>
 
-<div style="display: flex; flex-wrap: wrap; gap: 24px">
+<div data-cat="apps" style="display: flex; flex-wrap: wrap; gap: 24px">
 <article style="flex: 1 1 420px; min-width: 0; background: #fdf3dc; border-radius: 36px; padding: 48px 48px 0; display: flex; flex-direction: column; gap: 14px; overflow: hidden">
 <div style="font-size: 13px; font-weight: 700; color: #8a5a00; letter-spacing: 0.08em">iOSアプリ ・ 教育</div>
 <div style="display: flex; align-items: center; gap: 16px">
@@ -122,7 +143,7 @@ h1, h2 { text-wrap: balance; }
 </article>
 </div>
 
-<article style="background: #e4f3ec; border-radius: 36px; padding: 48px 48px 0; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 32px 48px; overflow: hidden">
+<article data-cat="apps" style="background: #e4f3ec; border-radius: 36px; padding: 48px 48px 0; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 32px 48px; overflow: hidden">
 <div style="flex: 1 1 320px; min-width: 0; align-self: center; padding-bottom: 8px; display: flex; flex-direction: column; gap: 14px">
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px">
 <span style="font-size: 13px; font-weight: 700; color: #0d6b4c; letter-spacing: 0.08em">iOSアプリ ・ ファイナンス</span>
@@ -143,7 +164,7 @@ h1, h2 { text-wrap: balance; }
 </div>
 </article>
 
-<div style="display: flex; flex-wrap: wrap; gap: 24px">
+<div data-cat="systems" style="display: flex; flex-wrap: wrap; gap: 24px">
 <article style="flex: 1 1 420px; min-width: 0; background: #f3f4f6; border-radius: 36px; padding: 48px; display: flex; flex-direction: column; gap: 14px">
 <div style="font-size: 13px; font-weight: 700; color: #1f4bff; letter-spacing: 0.08em">業務システム</div>
 <h2 style="margin: 0; font-size: 36px; font-weight: 900; line-height: 1.3">SES営業管理ツール</h2>
@@ -168,7 +189,7 @@ h1, h2 { text-wrap: balance; }
 </article>
 </div>
 
-<article style="background: #0b0b0f; color: #ffffff; border-radius: 36px; padding: 48px; display: flex; flex-wrap: wrap; align-items: center; gap: 32px 48px">
+<article data-cat="web" style="background: #0b0b0f; color: #ffffff; border-radius: 36px; padding: 48px; display: flex; flex-wrap: wrap; align-items: center; gap: 32px 48px">
 <div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
 <div style="font-size: 13px; font-weight: 700; color: #9db2ff; letter-spacing: 0.08em">Webサイト</div>
 <h2 style="margin: 0; font-size: 36px; font-weight: 900; line-height: 1.3">株式会社Lab.for<br>コーポレートサイト</h2>
@@ -284,6 +305,32 @@ h1, h2 { text-wrap: balance; }
       fallback();
     }
   });
+})();
+</script>
+<script>
+(function () {
+  var buttons = document.querySelectorAll('#picker button');
+  var works = document.querySelectorAll('#works [data-cat]');
+  function show(cat) {
+    buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.filter === cat)); });
+    works.forEach(function (w) { w.hidden = cat !== 'all' && w.dataset.cat !== cat; });
+  }
+  // #apps / #systems / #web を付けたURLで、その種類だけを開ける
+  function fromHash() {
+    var cat = location.hash.slice(1);
+    if (['apps', 'systems', 'web'].indexOf(cat) === -1) return;
+    show(cat);
+    document.getElementById('works').scrollIntoView();
+  }
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var cat = b.dataset.filter;
+      show(cat);
+      history.replaceState(null, '', cat === 'all' ? '#works' : '#' + cat);
+    });
+  });
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
 })();
 </script>
 </body>
